@@ -1,0 +1,151 @@
+﻿src/App.tsx(8,37): error TS2307: Cannot find module './pages/pharmacy_AddInvoicePage' or its corresponding type declarations.
+src/App.tsx(14,31): error TS2307: Cannot find module './pages/pharmacy_Invoices' or its corresponding type declarations.
+src/App.tsx(15,36): error TS2307: Cannot find module './pages/pharmacy_InvoiceDetail' or its corresponding type declarations.
+src/App.tsx(26,38): error TS2307: Cannot find module './pages/pharmacy_StaffAttendance' or its corresponding type declarations.
+src/App.tsx(27,38): error TS2307: Cannot find module './pages/pharmacy_StaffManagement' or its corresponding type declarations.
+src/App.tsx(28,36): error TS2307: Cannot find module './pages/pharmacy_StaffSettings' or its corresponding type declarations.
+src/App.tsx(29,35): error TS2307: Cannot find module './pages/pharmacy_StaffMonthly' or its corresponding type declarations.
+src/App.tsx(32,29): error TS2307: Cannot find module './components/PageAccessGuard' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(4,30): error TS2307: Cannot find module '../../utils/date' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(6,59): error TS2307: Cannot find module '../../components/pharmacy_AddSupplierDialog' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(7,57): error TS2307: Cannot find module '../../components/pharmacy_AddCompanyDialog' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(8,29): error TS2307: Cannot find module '../../components/common/AdminAuthDialog' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(9,30): error TS2307: Cannot find module '../common/SearchableSelect' or its corresponding type declarations.
+src/components/pharmacy_AddInvoicePage.tsx(886,38): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/pharmacy_AddInvoicePage.tsx(906,38): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/pharmacy_AssignSupplierCompaniesDialog.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_CashCountSlipDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_CashMovementSlipDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_EditInventoryItem.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_EditInventoryItem.tsx(3,30): error TS2307: Cannot find module '../common/SearchableSelect' or its corresponding type declarations.
+src/components/pharmacy_EditInventoryItem.tsx(194,30): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/pharmacy_EditInventoryItem.tsx(212,30): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/pharmacy_Header.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_Header.tsx(11,23): error TS2307: Cannot find module '../common/LiveClock' or its corresponding type declarations.
+src/components/pharmacy_Header.tsx(39,36): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/pharmacy_NotificationPopup.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_PayBill.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_POSReceiptDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_ProcessPaymentDialog.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_PurchaseSlipDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_ReturnDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_ReturnSlipDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_SalarySlipDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_Sidebar.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_SupplierDetailsDialog.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/components/pharmacy_SupplierReturnDialog.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_AuditLogs.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_AuditLogs.tsx(3,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_CashRendering.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_CashRendering.tsx(4,1): error TS6133: 'SuggestField' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(4,26): error TS2307: Cannot find module '../../components/SuggestField' or its corresponding type declarations.
+src/pages/pharmacy_CashRendering.tsx(5,39): error TS2307: Cannot find module '../../components/pharmacy_POSReceiptDialog' or its corresponding type declarations.
+src/pages/pharmacy_CashRendering.tsx(27,10): error TS6133: 'bill' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(27,16): error TS6133: 'setBill' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(28,10): error TS6133: 'customer' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(28,20): error TS6133: 'setCustomer' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(31,21): error TS6133: 'setCreatedBy' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(32,16): error TS6133: 'setFrom' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(33,14): error TS6133: 'setTo' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(35,17): error TS6133: 'setLimit' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(37,10): error TS6133: 'totalPages' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(41,10): error TS6133: 'submitError' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(42,10): error TS6133: 'submitSuccess' is declared but its value is never read.
+src/pages/pharmacy_CashRendering.tsx(47,10): error TS6133: 'userSuggestions' is declared but its value is never read.
+src/pages/pharmacy_Companies.tsx(2,57): error TS2307: Cannot find module '../../components/pharmacy_AddCompanyDialog' or its corresponding type declarations.
+src/pages/pharmacy_Companies.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Companies.tsx(4,27): error TS2307: Cannot find module '../../components/common/MiniDashboard' or its corresponding type declarations.
+src/pages/pharmacy_Companies.tsx(184,117): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/pages/pharmacy_CreatePurchaseOrder.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_CustomerReturns.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_CustomerReturns.tsx(3,35): error TS2307: Cannot find module '../../components/pharmacy_ReturnDialog' or its corresponding type declarations.
+src/pages/pharmacy_CustomerReturns.tsx(4,39): error TS2307: Cannot find module '../../components/pharmacy_ReturnSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_CustomerReturns.tsx(193,25): error TS7031: Binding element 'returnDoc' implicitly has an 'any' type.
+src/pages/pharmacy_Customers.tsx(3,53): error TS2307: Cannot find module '../../components/pharmacy_AddCustomer' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(4,35): error TS2307: Cannot find module '../../components/pharmacy_EditCustomer' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(5,35): error TS2307: Cannot find module '../../components/pharmacy_CustomerCard' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(6,30): error TS2307: Cannot find module '../../components/pharmacy_PayBill' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(7,36): error TS2307: Cannot find module '../../components/pharmacy_ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(8,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(9,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_Customers.tsx(159,27): error TS7006: Parameter 'cc' implicitly has an 'any' type.
+src/pages/pharmacy_Customers.tsx(160,24): error TS7006: Parameter 'cc' implicitly has an 'any' type.
+src/pages/pharmacy_Customers.tsx(161,26): error TS7006: Parameter 'cc' implicitly has an 'any' type.
+src/pages/pharmacy_Customers.tsx(181,24): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/pages/pharmacy_Customers.tsx(215,24): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/pages/pharmacy_Dashboard.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Expenses.tsx(2,39): error TS2307: Cannot find module '../../components/pharmacy_AddExpenseDialog' or its corresponding type declarations.
+src/pages/pharmacy_Expenses.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Expenses.tsx(4,39): error TS2307: Cannot find module '../../components/pharmacy_SalarySlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_Expenses.tsx(5,27): error TS2307: Cannot find module '../../components/common/MiniDashboard' or its corresponding type declarations.
+src/pages/pharmacy_Expenses.tsx(307,24): error TS7006: Parameter 'exp' implicitly has an 'any' type.
+src/pages/pharmacy_Inventory.tsx(4,37): error TS2307: Cannot find module '../../components/pharmacy_InventoryTable' or its corresponding type declarations.
+src/pages/pharmacy_Inventory.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Inventory.tsx(6,40): error TS2307: Cannot find module '../../components/pharmacy_EditInventoryItem' or its corresponding type declarations.
+src/pages/pharmacy_Inventory.tsx(7,36): error TS2307: Cannot find module '../../components/pharmacy_ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_Inventory.tsx(8,29): error TS2307: Cannot find module '../../components/common/AdminAuthDialog' or its corresponding type declarations.
+src/pages/pharmacy_Inventory.tsx(356,20): error TS7006: Parameter 'medicine' implicitly has an 'any' type.
+src/pages/pharmacy_Inventory.tsx(364,53): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/pages/pharmacy_Inventory.tsx(367,27): error TS7006: Parameter 'medicine' implicitly has an 'any' type.
+src/pages/pharmacy_Layout.tsx(2,30): error TS2307: Cannot find module '../../components/pharmacy_Sidebar' or its corresponding type declarations.
+src/pages/pharmacy_Layout.tsx(3,29): error TS2307: Cannot find module '../../components/pharmacy_Header' or its corresponding type declarations.
+src/pages/pharmacy_Login.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_ManagerCashCount.tsx(5,67): error TS2307: Cannot find module '../../components/pharmacy_CashCountSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_ManagerCashCount.tsx(7,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_ManagerCashCount.tsx(9,27): error TS2307: Cannot find module '../../components/common/MiniDashboard' or its corresponding type declarations.
+src/pages/pharmacy_ManagerCashCount.tsx(11,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_Notifications.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PayInOut.tsx(5,73): error TS2307: Cannot find module '../../components/pharmacy_CashMovementSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_PayInOut.tsx(7,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PayInOut.tsx(9,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_PendingReview.tsx(4,37): error TS2307: Cannot find module '../../components/pharmacy_InventoryTable' or its corresponding type declarations.
+src/pages/pharmacy_PendingReview.tsx(5,29): error TS2307: Cannot find module '../../components/common/AdminAuthDialog' or its corresponding type declarations.
+src/pages/pharmacy_PendingReview.tsx(6,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PendingReview.tsx(125,27): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/pages/pharmacy_POS.tsx(4,30): error TS2307: Cannot find module '../../components/pharmacy_POSCart' or its corresponding type declarations.
+src/pages/pharmacy_POS.tsx(5,43): error TS2307: Cannot find module '../../components/pharmacy_ProcessPaymentDialog' or its corresponding type declarations.
+src/pages/pharmacy_POS.tsx(6,39): error TS2307: Cannot find module '../../components/pharmacy_POSReceiptDialog' or its corresponding type declarations.
+src/pages/pharmacy_POS.tsx(7,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_POS.tsx(1032,34): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/pages/pharmacy_POS.tsx(1032,38): error TS7006: Parameter 'pct' implicitly has an 'any' type.
+src/pages/pharmacy_PrescriptionIntake.tsx(5,37): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PrescriptionIntake.tsx(7,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_PurchaseHistory.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PurchaseHistory.tsx(3,36): error TS2307: Cannot find module '../../components/pharmacy_ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_PurchaseHistory.tsx(4,41): error TS2307: Cannot find module '../../components/pharmacy_PurchaseSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_PurchaseOrders.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_PurchaseOrders.tsx(5,36): error TS2307: Cannot find module '../../components/pharmacy_ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_Referrals.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Referrals.tsx(7,40): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_Referrals.tsx(9,27): error TS2307: Cannot find module '../../components/ui/ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_Reports.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Reports.tsx(3,23): error TS2307: Cannot find module '../../utils/timeFormat' or its corresponding type declarations.
+src/pages/pharmacy_ReturnHistory.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_ReturnHistory.tsx(3,39): error TS2307: Cannot find module '../../components/pharmacy_ReturnSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_SalesHistory.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_SalesHistory.tsx(3,39): error TS2307: Cannot find module '../../components/pharmacy_POSReceiptDialog' or its corresponding type declarations.
+src/pages/pharmacy_SalesHistory.tsx(4,26): error TS2307: Cannot find module '../../components/SuggestField' or its corresponding type declarations.
+src/pages/pharmacy_Settings.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Settings.tsx(3,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_Shifts.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Shifts.tsx(3,23): error TS2307: Cannot find module '../../utils/timeFormat' or its corresponding type declarations.
+src/pages/pharmacy_SidebarPermissions.tsx(3,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_SidebarPermissions.tsx(5,61): error TS2307: Cannot find module '../../components/pharmacy_Sidebar' or its corresponding type declarations.
+src/pages/pharmacy_SidebarPermissions.tsx(7,27): error TS2307: Cannot find module '../../components/ui/ConfirmDialog' or its corresponding type declarations.
+src/pages/pharmacy_SidebarPermissions.tsx(213,49): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/pages/pharmacy_SidebarPermissions.tsx(213,55): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+src/pages/pharmacy_SidebarPermissions.tsx(217,50): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/pages/pharmacy_SupplierReturns.tsx(2,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_SupplierReturns.tsx(3,43): error TS2307: Cannot find module '../../components/pharmacy_SupplierReturnDialog' or its corresponding type declarations.
+src/pages/pharmacy_SupplierReturns.tsx(4,39): error TS2307: Cannot find module '../../components/pharmacy_ReturnSlipDialog' or its corresponding type declarations.
+src/pages/pharmacy_SupplierReturns.tsx(164,25): error TS7031: Binding element 'returnDoc' implicitly has an 'any' type.
+src/pages/pharmacy_Suppliers.tsx(2,59): error TS2307: Cannot find module '../../components/pharmacy_AddSupplierDialog' or its corresponding type declarations.
+src/pages/pharmacy_Suppliers.tsx(3,44): error TS2307: Cannot find module '../../components/pharmacy_SupplierDetailsDialog' or its corresponding type declarations.
+src/pages/pharmacy_Suppliers.tsx(4,52): error TS2307: Cannot find module '../../components/pharmacy_AssignSupplierCompaniesDialog' or its corresponding type declarations.
+src/pages/pharmacy_Suppliers.tsx(5,42): error TS2307: Cannot find module '../../components/pharmacy_RecordPaymentDialog' or its corresponding type declarations.
+src/pages/pharmacy_Suppliers.tsx(6,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_Suppliers.tsx(7,27): error TS2307: Cannot find module '../../components/common/MiniDashboard' or its corresponding type declarations.
+src/pages/pharmacy_UserManagement.tsx(5,29): error TS2307: Cannot find module '../../utils/api' or its corresponding type declarations.
+src/pages/pharmacy_UserManagement.tsx(7,19): error TS2307: Cannot find module '../../components/ui/Toast' or its corresponding type declarations.
+src/pages/pharmacy_UserManagement.tsx(9,23): error TS2307: Cannot find module '../../utils/timeFormat' or its corresponding type declarations.
