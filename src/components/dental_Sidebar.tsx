@@ -12,6 +12,7 @@ import {
   Database, 
   ChevronDown,
   ChevronRight,
+  X,
   Ticket,
   Calendar,
   Stethoscope,
@@ -86,14 +87,24 @@ export const hospitalSidebarNav: NavItem[] = [
   ...allSections.flatMap(s => s.items),
 ]
 
-export default function Hospital_Sidebar({ collapsed = false }: { collapsed?: boolean }) {
+export default function Hospital_Sidebar({
+  collapsed = false,
+  mobileOpen = false,
+  onCloseMobile,
+}: {
+  collapsed?: boolean
+  mobileOpen?: boolean
+  onCloseMobile?: () => void
+}) {
   const navigate = useNavigate()
   const [role, setRole] = useState<string>('admin')
   const [permMap, setPermMap] = useState<Map<string, any>>(new Map())
   const [brandName, setBrandName] = useState('Dental Portal')
   const [userName, setUserName] = useState('User')
   const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set())
-  const width = collapsed ? 'md:w-16' : 'md:w-[264px]'
+  // On mobile drawer always show labels; desktop uses collapsed icon rail
+  const compact = collapsed && !mobileOpen
+  const width = compact ? 'md:w-16' : 'md:w-[264px]'
 
   const toggleSection = (label: string) => {
     setCollapsedSections(prev => {
@@ -179,11 +190,12 @@ export default function Hospital_Sidebar({ collapsed = false }: { collapsed?: bo
       <NavLink
         key={item.to}
         to={item.to}
-        title={collapsed ? item.label : undefined}
+        title={compact ? item.label : undefined}
+        onClick={() => onCloseMobile?.()}
         className={({ isActive }) => {
-          const base = collapsed
+          const base = compact
             ? 'rounded-lg p-2 text-sm font-medium flex items-center justify-center transition-all'
-            : 'rounded-lg px-3 py-2 text-sm font-medium flex items-center gap-2 transition-all'
+            : 'rounded-lg px-3 py-2.5 text-sm font-medium flex items-center gap-2 transition-all'
           const active = isActive
             ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/30'
             : 'text-slate-400 hover:bg-white/5 hover:text-white'
@@ -193,11 +205,11 @@ export default function Hospital_Sidebar({ collapsed = false }: { collapsed?: bo
       >
         {({ isActive }) => {
           const iconColor = isActive ? undefined : (item.color || '#94a3b8')
-          const iconCls = collapsed ? (isActive ? 'h-5 w-5 text-white' : 'h-5 w-5') : (isActive ? 'h-4 w-4 text-white' : 'h-4 w-4')
+          const iconCls = compact ? (isActive ? 'h-5 w-5 text-white' : 'h-5 w-5') : (isActive ? 'h-4 w-4 text-white' : 'h-4 w-4')
           return (
             <>
               <Icon className={iconCls} style={iconColor ? { color: iconColor } : undefined} />
-              {!collapsed && <span className="truncate">{item.label}</span>}
+              {!compact && <span className="truncate">{item.label}</span>}
             </>
           )
         }}
@@ -212,7 +224,7 @@ export default function Hospital_Sidebar({ collapsed = false }: { collapsed?: bo
     const isCollapsed = collapsedSections.has(section.label)
     const SectionIcon = section.icon
 
-    if (collapsed) {
+    if (compact) {
       return (
         <div key={section.label} className="space-y-1">
           {visibleItems.map(renderNavItem)}
@@ -243,86 +255,98 @@ export default function Hospital_Sidebar({ collapsed = false }: { collapsed?: bo
     )
   }
 
+  const handleLogout = async () => {
+    try {
+      const raw = localStorage.getItem('hospital.session')
+      const u = raw ? JSON.parse(raw) : null
+      await hospitalApi.logoutHospitalUser(u?.username||'')
+    } catch {}
+    try { localStorage.removeItem('hospital.session') } catch {}
+    try { localStorage.removeItem('hospital.token') } catch {}
+    try { localStorage.removeItem('lab.token') } catch {}
+    try { localStorage.removeItem('token') } catch {}
+    onCloseMobile?.()
+    navigate('/hospital/login')
+  }
+
   return (
-    <aside
-      className={`hidden md:flex ${width} md:flex-none md:shrink-0 h-dvh md:flex-col md:border-r border-slate-800 bg-[#0f172a] shadow-xl`}
-    >
-      {/* Brand */}
-      <div className={`flex items-center gap-3 px-4 py-4 border-b border-slate-800 flex-shrink-0 ${collapsed ? 'justify-center' : ''}`}>
-        <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-600/30">
-          <span className="text-white text-sm font-bold leading-none">
-            {(brandName?.[0] || 'H').toUpperCase()}
-          </span>
-        </div>
-        {!collapsed && (
-          <div>
-            <div className="text-xs font-bold text-white leading-tight tracking-wide truncate max-w-[130px]">{brandName}</div>
-            <div className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">Dental Portal</div>
+    <>
+      {/* Mobile backdrop */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity md:hidden ${
+          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => onCloseMobile?.()}
+        aria-hidden={!mobileOpen}
+      />
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-[min(86vw,280px)] flex-col border-r border-slate-800 bg-[#0f172a] shadow-xl transition-transform duration-200 ease-out md:static md:z-auto md:h-dvh md:w-auto md:flex-none md:shrink-0 md:translate-x-0 ${width} ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+        }`}
+      >
+        {/* Brand */}
+        <div className={`flex items-center gap-3 px-4 py-4 border-b border-slate-800 flex-shrink-0 ${compact ? 'justify-center' : ''}`}>
+          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-blue-600/30">
+            <span className="text-white text-sm font-bold leading-none">
+              {(brandName?.[0] || 'H').toUpperCase()}
+            </span>
           </div>
-        )}
-      </div>
-
-      <nav className={`flex-1 overflow-y-auto overflow-x-hidden ${collapsed ? 'p-2' : 'p-3'} space-y-4`}>
-        {/* Dashboard at top */}
-        {canShow(dashboardItem.to) && renderNavItem(dashboardItem)}
-
-        {/* All sections */}
-        {[...allSections].sort((a, b) => getSectionOrder(a.label) - getSectionOrder(b.label)).map(renderSection)}
-      </nav>
-
-      {/* Footer */}
-      <div className={`flex-shrink-0 border-t border-slate-800 ${collapsed ? 'p-2' : 'p-3'}`}>
-        {collapsed ? (
-          <div className="flex flex-col items-center gap-2">
-            <button
-              onClick={async () => {
-                try {
-                  const raw = localStorage.getItem('hospital.session')
-                  const u = raw ? JSON.parse(raw) : null
-                  await hospitalApi.logoutHospitalUser(u?.username||'')
-                } catch {}
-                try { localStorage.removeItem('hospital.session') } catch {}
-                try { localStorage.removeItem('hospital.token') } catch {}
-                try { localStorage.removeItem('lab.token') } catch {}
-                try { localStorage.removeItem('token') } catch {}
-                navigate('/hospital/login')
-              }}
-              title="Logout"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 hover:bg-rose-500/20 transition-colors"
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
-          </div>
-        ) : (
-          <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-semibold text-white">
-                {(userName?.[0] || 'U').toUpperCase()}
-              </div>
-              <span className="text-xs text-slate-300 truncate max-w-[80px]">{userName}</span>
+          {!compact && (
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-bold text-white leading-tight tracking-wide truncate">{brandName}</div>
+              <div className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">Dental Portal</div>
             </div>
+          )}
+          {!compact && (
             <button
-              onClick={async () => {
-                try {
-                  const raw = localStorage.getItem('hospital.session')
-                  const u = raw ? JSON.parse(raw) : null
-                  await hospitalApi.logoutHospitalUser(u?.username||'')
-                } catch {}
-                try { localStorage.removeItem('hospital.session') } catch {}
-                try { localStorage.removeItem('hospital.token') } catch {}
-                try { localStorage.removeItem('lab.token') } catch {}
-                try { localStorage.removeItem('token') } catch {}
-                navigate('/hospital/login')
-              }}
-              className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-medium text-white hover:bg-rose-500/20 hover:text-rose-300 transition"
-              title="Logout"
+              type="button"
+              onClick={() => onCloseMobile?.()}
+              className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-white/10 hover:text-white"
+              aria-label="Close menu"
             >
-              <LogOut className="h-4 w-4" />
-              <span>Logout</span>
+              <X className="h-4 w-4" />
             </button>
-          </div>
-        )}
-      </div>
-    </aside>
+          )}
+        </div>
+
+        <nav className={`flex-1 overflow-y-auto overflow-x-hidden ${compact ? 'p-2' : 'p-3'} space-y-4`}>
+          {canShow(dashboardItem.to) && renderNavItem(dashboardItem)}
+          {[...allSections].sort((a, b) => getSectionOrder(a.label) - getSectionOrder(b.label)).map(renderSection)}
+        </nav>
+
+        {/* Footer */}
+        <div className={`flex-shrink-0 border-t border-slate-800 ${compact ? 'p-2' : 'p-3'}`}>
+          {compact ? (
+            <div className="flex flex-col items-center gap-2">
+              <button
+                onClick={handleLogout}
+                title="Logout"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 hover:bg-rose-500/20 transition-colors"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2 px-1">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-semibold text-white flex-shrink-0">
+                  {(userName?.[0] || 'U').toUpperCase()}
+                </div>
+                <span className="text-xs text-slate-300 truncate">{userName}</span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-medium text-white hover:bg-rose-500/20 hover:text-rose-300 transition flex-shrink-0"
+                title="Logout"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Logout</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </aside>
+    </>
   )
 }

@@ -157,7 +157,7 @@ export default function Hospital_UserManagement() {
   )
 
   return (
-    <div className="min-h-[70dvh] space-y-6 px-6 py-6 pb-10 max-w-[1600px] mx-auto">
+    <div className="min-h-[70dvh] space-y-4 sm:space-y-6 px-3 sm:px-6 py-4 sm:py-6 pb-10 max-w-[1600px] mx-auto">
       {/* Hero Header */}
       <div className="relative overflow-hidden rounded-b-3xl bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-700 px-6 py-8 shadow-2xl">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
@@ -186,7 +186,7 @@ export default function Hospital_UserManagement() {
         </div>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
+      <div className="grid gap-6 lg:gap-8 lg:grid-cols-[1fr_400px]">
         {/* Left Column: User List */}
         <div className="space-y-4">
           <div className="relative">

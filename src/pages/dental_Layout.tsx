@@ -3,11 +3,30 @@ import { Outlet } from 'react-router-dom'
 import Dental_Sidebar from '../components/dental_Sidebar'
 import Dental_Header from '../components/dental_Header'
 
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return window.matchMedia(`(max-width: ${breakpoint - 1}px)`).matches
+  })
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`)
+    const onChange = () => setIsMobile(mq.matches)
+    onChange()
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [breakpoint])
+
+  return isMobile
+}
+
 export default function Dental_Layout() {
+  const isMobile = useIsMobile()
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
     return localStorage.getItem('hospital.sidebar_collapsed') === '1'
   })
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [theme, setTheme] = useState<'light'|'dark'>(()=>{
     try { return (localStorage.getItem('hospital.theme') as 'light'|'dark') || 'light' } catch { return 'light' }
   })
@@ -45,24 +64,44 @@ export default function Dental_Layout() {
     } catch (_) {}
   }, [sidebarCollapsed])
 
+  useEffect(() => {
+    if (!isMobile) setMobileOpen(false)
+  }, [isMobile])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [mobileOpen])
+
+  const handleToggleSidebar = () => {
+    if (isMobile) setMobileOpen(v => !v)
+    else setSidebarCollapsed(v => !v)
+  }
+
   const shell = theme === 'dark' ? 'h-dvh bg-slate-900 text-slate-100' : 'h-dvh text-slate-900'
   return (
     <div className={theme === 'dark' ? 'hospital-scope dark' : 'hospital-scope'}>
       <div className={`${shell} flex overflow-hidden`}>
-        <Dental_Sidebar collapsed={sidebarCollapsed} />
-        <div className="flex flex-col flex-1 overflow-hidden">
+        <Dental_Sidebar
+          collapsed={sidebarCollapsed}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <div className="shrink-0 z-20 w-full md:border-b" style={{ background: 'linear-gradient(to right, #3b82f6, #2563eb, #4338ca)', borderColor: 'rgba(255,255,255,0.18)' }}>
             <div className="flex h-14">
               <Dental_Header
                 variant="navy"
-                onToggleSidebar={() => setSidebarCollapsed(v => !v)}
-                collapsed={sidebarCollapsed}
+                onToggleSidebar={handleToggleSidebar}
+                collapsed={isMobile ? !mobileOpen : sidebarCollapsed}
                 onToggleTheme={() => setTheme(t=>t==='dark'?'light':'dark')}
                 theme={theme}
               />
             </div>
           </div>
-          <main className="flex-1 overflow-y-auto">
+          <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
             <Outlet />
           </main>
         </div>

@@ -326,7 +326,7 @@ export default function Hospital_SidebarPermissions() {
   }
 
   return (
-    <div className="space-y-6 px-6 py-6 pb-10">
+    <div className="space-y-4 sm:space-y-6 px-3 sm:px-6 py-4 sm:py-6 pb-10">
       {/* Hero Header */}
       <div className="relative overflow-hidden rounded-b-3xl bg-gradient-to-r from-blue-500 via-blue-600 to-indigo-700 px-6 py-8 shadow-2xl">
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />

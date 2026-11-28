@@ -39,7 +39,7 @@ export function DeptTokenHistory({ api, deptName, basePath: _basePath, accent }:
   }
 
   return (
-    <div className="px-6 py-6 space-y-6">
+    <div className="px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
       <div className="flex items-center gap-3">
         <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-${accent}-600 shadow-lg shadow-${accent}-600/30`}>
           <History className="h-5 w-5 text-white" />
@@ -50,7 +50,7 @@ export function DeptTokenHistory({ api, deptName, basePath: _basePath, accent }:
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-4">
           <div className="text-xs text-slate-400 font-semibold uppercase">Total</div>
           <div className="text-2xl font-bold text-slate-800 mt-1">{stats.total}</div>

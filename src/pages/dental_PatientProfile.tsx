@@ -80,11 +80,11 @@ export function DeptPatientProfile({ api, deptName: _deptName, basePath, accent 
     { key: 'next-visit', label: 'Next Visit', icon: Calendar },
   ]
 
-  if (loading) return <div className="px-6 py-12 text-center text-slate-400">Loading patient...</div>
-  if (!patient) return <div className="px-6 py-12 text-center text-slate-400">Patient not found</div>
+  if (loading) return <div className="px-3 sm:px-6 py-12 text-center text-slate-400">Loading patient...</div>
+  if (!patient) return <div className="px-3 sm:px-6 py-12 text-center text-slate-400">Patient not found</div>
 
   return (
-    <div className="px-6 py-6 space-y-6">
+    <div className="px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
       <div className="flex items-center gap-4">
         <button onClick={() => navigate(`${basePath}/patients`)} className="p-2 rounded-lg hover:bg-slate-100">
           <ArrowLeft className="h-5 w-5 text-slate-600" />

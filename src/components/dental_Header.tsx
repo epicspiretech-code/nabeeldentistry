@@ -90,15 +90,15 @@ export default function Hospital_Header({ onToggleSidebar, collapsed, onToggleTh
           <Menu className="h-5 w-5" />
         </button>
 
-        <Link to="/hospital" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-blue-600 shadow-md shadow-black/20">
-            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor' className='h-5 w-5'><path d='M4.5 12a5.5 5.5 0 0 1 9.9-3.3l.4.5 3 3a5.5 5.5 0 0 1-7.8 7.8l-3-3-.5-.4A5.48 5.48 0 0 1 4.5 12Zm4.9-3.6L7.1 10l6.9 6.9 2.3-2.3-6.9-6.9Z'/></svg>
+        <Link to="/hospital" className="flex min-w-0 items-center gap-2">
+          <div className="flex h-8 w-8 sm:h-9 sm:w-9 flex-shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-md shadow-black/20">
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor' className='h-4 w-4 sm:h-5 sm:w-5'><path d='M4.5 12a5.5 5.5 0 0 1 9.9-3.3l.4.5 3 3a5.5 5.5 0 0 1-7.8 7.8l-3-3-.5-.4A5.48 5.48 0 0 1 4.5 12Zm4.9-3.6L7.1 10l6.9 6.9 2.3-2.3-6.9-6.9Z'/></svg>
           </div>
-          <div className="flex flex-col leading-tight">
-            <div className={titleCls}>{displayName}</div>
-            <div className="text-[10px] uppercase tracking-wider text-white/60">Dental Clinic Management</div>
+          <div className="min-w-0 flex flex-col leading-tight">
+            <div className={`${titleCls} truncate text-sm sm:text-base max-w-[42vw] sm:max-w-none`}>{displayName}</div>
+            <div className="hidden sm:block text-[10px] uppercase tracking-wider text-white/60">Dental Clinic Management</div>
           </div>
-          <span className={pillCls}>Online</span>
+          <span className={`${pillCls} hidden sm:inline-flex`}>Online</span>
         </Link>
 
         <div className="ml-auto flex items-center gap-3 text-sm">
